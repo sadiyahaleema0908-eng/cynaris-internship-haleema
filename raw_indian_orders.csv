@@ -1,0 +1,11 @@
+order_id,customer_city,product,price,quantity,rating
+201, bengaluru ,Laptop,55000,1,4.5
+202,Mumbai,Headphones,2500,2,4.0
+202,Mumbai,Headphones,2500,2,4.0
+203,DELHI,Smartphone,,1,4.8
+204,Chennai,Keyboard,1200,-3,3.9
+205,hyderabad,Monitor,18000,1,
+206,,Mouse,600,4,4.2
+207,Kolkata,Tablet,22000,2,9.5
+208,Bengaluru,Smartwatch,8500,1,4.1
+209,Mumbai,Charger,invalid_price,3,3.8
