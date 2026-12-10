@@ -1,0 +1,13 @@
+order_id,city,category,sales,quantity,discount,net_sales,zone,tier
+101,Bengaluru,Electronics,45000,2,0.1,40500.0,South,Tier-1
+102,Mumbai,Clothing,3200,4,0.05,3040.0,West,Tier-1
+103,Delhi,Electronics,28000,1,0.15,23800.0,North,Tier-1
+104,Chennai,Groceries,1500,10,0.0,1500.0,South,Tier-1
+105,Bengaluru,Clothing,5400,3,0.1,4860.0,South,Tier-1
+106,Hyderabad,Electronics,62000,2,0.12,54560.0,South,Tier-1
+107,Mumbai,Groceries,2100,8,0.05,1995.0,West,Tier-1
+108,Delhi,Clothing,4100,2,0.0,4100.0,North,Tier-1
+109,Kolkata,Electronics,31000,1,0.08,28520.0,East,Tier-1
+110,Chennai,Electronics,52000,3,0.1,46800.0,South,Tier-1
+111,Hyderabad,Groceries,1800,6,0.0,1800.0,South,Tier-1
+112,Bengaluru,Groceries,2900,9,0.05,2755.0,South,Tier-1
