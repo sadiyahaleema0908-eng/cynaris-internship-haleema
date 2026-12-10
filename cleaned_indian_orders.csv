@@ -1,0 +1,10 @@
+order_id,customer_city,product,price,quantity,rating,total_amount
+201,Bengaluru,Laptop,55000.0,1,4.5,55000.0
+202,Mumbai,Headphones,2500.0,2,4.0,5000.0
+203,Delhi,Smartphone,8500.0,1,4.8,8500.0
+204,Chennai,Keyboard,1200.0,3,3.9,3600.0
+205,Hyderabad,Monitor,18000.0,1,4.29,18000.0
+206,Unknown,Mouse,600.0,4,4.2,2400.0
+207,Kolkata,Tablet,22000.0,2,5.0,44000.0
+208,Bengaluru,Smartwatch,8500.0,1,4.1,8500.0
+209,Mumbai,Charger,8500.0,3,3.8,25500.0
