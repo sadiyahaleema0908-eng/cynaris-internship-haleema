@@ -1,0 +1,30 @@
+WEEK 1 MILESTONE SUMMARY — TITANIC CLASSIFICATION PIPELINE
+Dataset Preparation, Preprocessing & Baseline Model
+
+1. DATASET STATISTICS
+- Source: Titanic Dataset (891 passenger records x 15 raw columns)
+- Selected Features (7): pclass, sex, age, sibsp, parch, fare, embarked
+- Target Variable: survived (0 = Did Not Survive [549 | 61.6%], 1 = Survived [342 | 38.4%])
+- Missing Values Identified: deck (688), age (177), embarked (2), embark_town (2)
+
+2. DATA CLEANING & PREPROCESSING
+- Null Handling: Imputed missing numerical 'age' values using the median; imputed missing 'embarked' values using the most frequent category; excluded sparse 'deck' column (77.2% missing).
+- Categorical Encoding: Applied One-Hot Encoding (drop='first') to 'sex' and 'embarked'.
+- Normalization: Applied StandardScaler (zero mean, unit variance) to numeric features (pclass, age, sibsp, parch, fare).
+
+3. BASELINE MODEL & OUTCOMES
+- Model: Logistic Regression (max_iter=1000, random_state=42)
+- Train / Test Split: 712 training samples / 179 held-out test samples (80/20 stratified split)
+- Held-Out Test Accuracy: 80.45%
+
+Classification Report:
+                     precision    recall  f1-score   support
+
+Did Not Survive (0)       0.81      0.89      0.85       110
+       Survived (1)       0.79      0.67      0.72        69
+
+           accuracy                           0.80       179
+          macro avg       0.80      0.78      0.79       179
+       weighted avg       0.80      0.80      0.80       179
+
+GitHub Repository: https://github.com
