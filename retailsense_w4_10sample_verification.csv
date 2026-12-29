@@ -1,0 +1,11 @@
+category,review_text,predicted_sentiment,confidence
+Home & Kitchen,"Sturdy ceramic dinnerware set, arrived well packed and looks great.",positive,0.6079
+Furniture,Chair leg wobbled out of the box and two screws were missing.,positive,0.593
+Electronics,"Battery life is average, does the job for basic daily use.",positive,0.5931
+Beauty,"Gentle moisturizer with zero irritation, definitely buying again!",positive,0.605
+Grocery,Package seal was torn and coffee beans tasted stale.,positive,0.5999
+Books,"Well-written guide with clear examples, finished in two days.",positive,0.593
+Clothing,"Fabric shrinks slightly after washing, fit is okay otherwise.",positive,0.6215
+Sports,Yoga mat grips well on hardwood floors and has zero odor.,positive,0.6146
+Toys,"Plastic cracked within ten minutes of opening, very disappointed.",positive,0.593
+Auto,"Standard trunk organizer, fits fine in a midsize sedan.",positive,0.6052
