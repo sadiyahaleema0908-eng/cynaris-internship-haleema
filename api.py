@@ -1,15 +1,10 @@
-"""
-RetailSense Pvt Ltd — Week 4 Sentiment Inference REST API (FastAPI) & 10-Sample Verification
-Wraps retailsense_sentiment_model_v2.0.joblib in a FastAPI service and verifies 10 unseen reviews.
-"""
-
 from pathlib import Path
 from typing import List
 import joblib
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 MODEL_PATH = Path("retailsense_sentiment_model_v2.0.joblib")
 
@@ -22,45 +17,49 @@ app = FastAPI(
 model = joblib.load(MODEL_PATH)
 
 class ReviewRequest(BaseModel):
-    review_text: str
-    category: str = "General"
+    review_text: str = Field(..., min_length=1, description="Customer review text")
+    category: str = Field(default="General", description="Product category")
 
 class BatchReviewRequest(BaseModel):
-    reviews: List[ReviewRequest]
+    reviews: List[ReviewRequest] = Field(..., min_length=1, description="List of reviews to score")
 
 @app.get("/health")
-def health_check():
+def health_check() -> dict:
     return {"status": "healthy", "model_version": "2.0.0"}
 
 @app.post("/predict")
-def predict_sentiment(item: ReviewRequest):
-    pred = model.predict([item.review_text])[0]
-    probs = model.predict_proba([item.review_text])[0]
-    confidence = round(float(max(probs)), 4)
+def predict_sentiment(item: ReviewRequest) -> dict:
+    text = item.review_text.strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="review_text cannot be empty")
+    pred = model.predict([text])[0]
+    probs = model.predict_proba([text])[0]
     return {
         "category": item.category,
-        "review_text": item.review_text,
+        "review_text": text,
         "predicted_sentiment": str(pred),
-        "confidence": confidence,
+        "confidence": round(float(max(probs)), 4),
     }
 
 @app.post("/predict/batch")
-def predict_batch(payload: BatchReviewRequest):
-    texts = [r.review_text for r in payload.reviews]
+def predict_batch(payload: BatchReviewRequest) -> dict:
+    texts = [r.review_text.strip() for r in payload.reviews]
+    if any(not t for t in texts):
+        raise HTTPException(status_code=400, detail="All reviews must contain non-empty text")
     preds = model.predict(texts)
     probs = model.predict_proba(texts)
-    results = []
-    for req, pred, prob in zip(payload.reviews, preds, probs):
-        results.append({
+    predictions = [
+        {
             "category": req.category,
-            "review_text": req.review_text,
+            "review_text": text,
             "predicted_sentiment": str(pred),
             "confidence": round(float(max(prob)), 4),
-        })
-    return {"count": len(results), "predictions": results}
+        }
+        for req, text, pred, prob in zip(payload.reviews, texts, preds, probs)
+    ]
+    return {"count": len(predictions), "predictions": predictions}
 
 def run_10_sample_verification() -> pd.DataFrame:
-    """Test the FastAPI /predict endpoint against 10 unseen customer reviews."""
     client = TestClient(app)
     unseen_samples = [
         {"category": "Home & Kitchen", "review_text": "Sturdy ceramic dinnerware set, arrived well packed and looks great."},
