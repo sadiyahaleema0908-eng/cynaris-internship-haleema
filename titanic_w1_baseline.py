@@ -90,7 +90,8 @@ Dataset Preparation, Preprocessing & Baseline Model
 
 Classification Report:
 {report}
-GitHub Repository: https://github.com
+GitHub Repository: https://github.com/sadiyahaleema0908-eng/cynaris-internship-haleema
+
 """
 
 with open("Week1_Milestone_Summary.txt", "w", encoding="utf-8") as f:
