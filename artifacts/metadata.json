@@ -1,0 +1,10 @@
+{
+  "hyperparameters": {
+    "alpha": 1.0,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "python_version": "3.14.11",
+  "sklearn_version": "1.10.0",
+  "n_train_samples": 142
+}
